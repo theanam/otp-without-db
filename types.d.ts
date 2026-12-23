@@ -1,6 +1,6 @@
 export function createNewOTP(
     phone: string,
-    otp: string,
+    otp: string | number,
     key?: string,
     expiresAfter?: number,
     algorithm?: string
@@ -8,7 +8,7 @@ export function createNewOTP(
 
 export function verifyOTP(
     phone: string,
-    otp: string,
+    otp: string | number,
     hash: string,
     key?: string,
     algorithm?: string
