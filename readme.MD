@@ -88,6 +88,12 @@ This method also takes the following arguments in particular order:
 | algorithm     | false    | `sha256`| Algorithm used for hashing the data. Any supported algorithm from OpenSSL|
 
 
+#### Upgrading to 1.1.2
+
+Version 1.1.2 fixes a security issue in how the phone/email and OTP are combined before hashing. In older versions a hash issued for one email address could be used to verify a different one. Please upgrade if you verify email addresses.
+
+Hashes created by older versions do not verify with 1.1.2, so an OTP that is pending during the upgrade has to be requested again. If you run several servers, upgrade all of them together.
+
 #### Security notes
 
 This module is stateless by design. That keeps it simple, but it also means a few protections **must** live in your application, because the library has no memory of what it issued or how many times a hash has been tried.

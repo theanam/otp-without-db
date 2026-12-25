@@ -62,6 +62,24 @@ describe("verifyOTP", () => {
         assert.strictEqual(verifyOTP(phone,otp,hash), false);
     });
 
+    it("does not let characters move between the phone/email and the otp", () => {
+        const long = createNewOTP("user@example.com.test","123456",key);
+        assert.strictEqual(verifyOTP("user@example.com.test","123456",long,key), true);
+        assert.strictEqual(verifyOTP("user@example.com","test.123456",long,key), false);
+
+        const short = createNewOTP("user@example.com","test.123456",key);
+        assert.strictEqual(verifyOTP("user@example.com","test.123456",short,key), true);
+        assert.strictEqual(verifyOTP("user@example.com.test","123456",short,key), false);
+    });
+
+    it("does not let quotes, commas or backslashes blur the fields", () => {
+        for(const sep of ['","', '",', ',"', '\\', '\\","', '"', ",", "."]){
+            const h = createNewOTP(`a${sep}b`,"c",key);
+            assert.strictEqual(verifyOTP(`a${sep}b`,"c",h,key), true, sep);
+            assert.strictEqual(verifyOTP("a",`b${sep}c`,h,key), false, sep);
+        }
+    });
+
     it("needs the algorithm used to create the hash", () => {
         const sha512 = createNewOTP(phone,otp,key,5,"sha512");
         assert.strictEqual(verifyOTP(phone,otp,sha512,key,"sha512"), true);
